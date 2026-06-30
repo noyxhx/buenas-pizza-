@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍕 Buenas Pizza</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:#fff;
+}
+
+header{
+    background:#000;
+    border-bottom:2px solid #ff6a00;
+    text-align:center;
+    padding:20px;
+    position:sticky;
+    top:0;
+}
+
+header h1{ color:#ff6a00; }
+header p{ color:#ccc; }
+
+.banner{
+    height:220px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591");
+    background-size:cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px 0;
+}
+
+.titulo{
+    text-align:center;
+    color:#ff6a00;
+    margin:20px 0;
+}
+
+.cardapio{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+}
+
+.card{
+    background:#1a1a1a;
+    border-radius:12px;
+    padding:12px;
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.card h3{ color:#ff6a00; }
+.card p{ color:#bbb; font-size:.85rem; }
+
+.preco{
+    color:#00ff88;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+.btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(45deg,#ff4d00,#ff8c00);
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.carrinho{
+    margin-top:30px;
+    background:#1a1a1a;
+    padding:15px;
+    border-radius:12px;
+}
+
+#listaCarrinho li{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+}
+
+#listaCarrinho button{
+    background:red;
+    border:none;
+    color:#fff;
+    padding:3px 8px;
+    border-radius:5px;
+}
+
+.total{
+    margin-top:10px;
+    color:#00ff88;
+    font-size:18px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border:none;
+    border-radius:8px;
+    background:#111;
+    color:#fff;
+}
+
+.whats{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#25D366;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:15px;
+    border-top:2px solid #ff6a00;
+    color:#ccc;
+}
+
+footer a{
+    color:#ff6a00;
+    text-decoration:none;
+}
+
+.instagram{
+    display:block;
+    margin-top:10px;
+    padding:12px;
+    background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);
+    color:#fff;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍕 BUENAS PIZZA</h1>
+<p>As melhores pizzas da cidade</p>
+</header>
+
+<div class="banner">
+<h2>🔥 Sabor que conquista</h2>
+</div>
+
+<main class="container">
+
+<h2 class="titulo">🍕 Pizzas</h2>
+
+<div class="cardapio">
+
+<div class="card">
+<h3>Frango / Cheddar</h3>
+<p>Molho, muçarela, frango, cheddar e orégano</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Frango/Cheddar',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Frango / Catupiry</h3>
+<p>Molho, muçarela, frango, catupiry e orégano</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Frango/Catupiry',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Carne / Catupiry</h3>
+<p>Molho, muçarela, carne, catupiry e orégano</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Carne/Catupiry',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Nordestina</h3>
+<p>Molho, muçarela, carne, cream cheese, cebola e tomate picado</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Nordestina',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Dom Camilo</h3>
+<p>Molho, muçarela, presunto, calabresa, creme de leite e orégano</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Dom Camilo',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>4 Queijos</h3>
+<p>Molho, muçarela, catupiry, cheddar, queijo maturado e orégano</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('4 Queijos',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Banana / Canela</h3>
+<p>Creme de leite, muçarela, banana e canela</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Banana/Canela',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Chocolate</h3>
+<p>Creme de leite, muçarela e chocolate</p>
+<div class="preco">R$ 45,00</div>
+<button class="btn" type="button" onclick="adicionar('Chocolate',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Calabresa</h3>
+<p>Molho, muçarela, calabresa, cebola e orégano</p>
+<div class="preco">R$ 35,00</div>
+<button class="btn" type="button" onclick="adicionar('Calabresa',35)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Marguerita</h3>
+<p>Molho, muçarela, tomate, manjericão e orégano</p>
+<div class="preco">R$ 35,00</div>
+<button class="btn" type="button" onclick="adicionar('Marguerita',35)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>A Moda</h3>
+<p>Molho, muçarela, presunto, ovo, tomate e orégano</p>
+<div class="preco">R$ 35,00</div>
+<button class="btn" type="button" onclick="adicionar('A Moda',35)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Portuguesa</h3>
+<p>Molho, muçarela, presunto, ovo, cebola, azeitona e orégano</p>
+<div class="preco">R$ 35,00</div>
+<button class="btn" type="button" onclick="adicionar('Portuguesa',35)">Adicionar</button>
+</div>
+
+</div>
+
+<h2 class="titulo">🥤 Bebidas</h2>
+
+<div class="cardapio">
+
+<div class="card"><h3>Kuat</h3><div class="preco">R$ 8,00</div><button class="btn" type="button" onclick="adicionar('Kuat',8)">Adicionar</button></div>
+<div class="card"><h3>Mineiro</h3><div class="preco">R$ 10,00</div><button class="btn" type="button" onclick="adicionar('Mineiro',10)">Adicionar</button></div>
+<div class="card"><h3>Coca retornável</h3><div class="preco">R$ 12,00</div><button class="btn" type="button" onclick="adicionar('Coca retornável',12)">Adicionar</button></div>
+<div class="card"><h3>Coca normal</h3><div class="preco">R$ 15,00</div><button class="btn" type="button" onclick="adicionar('Coca normal',15)">Adicionar</button></div>
+
+<!-- ADICIONADO -->
+<div class="card">
+<h3>Energético 2L</h3>
+<p>Energético de 2 litros</p>
+<div class="preco">R$ 16,00</div>
+<button class="btn" type="button" onclick="adicionar('Energético 2L',16)">Adicionar</button>
+</div>
+
+</div>
+
+<div class="carrinho">
+
+<h2>🛒 Carrinho</h2>
+
+<ul id="listaCarrinho"></ul>
+
+<div class="total" id="total">Total: R$ 0,00</div>
+
+<form onsubmit="return false;">
+
+<input id="nome" placeholder="Nome" required>
+<input id="endereco" placeholder="Endereço" required>
+
+<select id="pagamento">
+<option>Pix</option>
+<option>Dinheiro</option>
+<option>Cartão</option>
+</select>
+
+<textarea id="obs" placeholder="Observações"></textarea>
+
+<button type="button" class="whats" onclick="enviarWhatsApp()">
+📱 Finalizar no WhatsApp
+</button>
+
+</form>
+
+</div>
+
+</main>
+
+<footer>
+📞 (62) 992681602 <br>
+
+📍 <a href="https://www.google.com/maps?q=Rua+Paulo+Rodrigues+Quadra+25+Lote+14+Goiânia" target="_blank">
+Ver no Google Maps
+</a><br>
+
+<a class="instagram"
+href="https://www.instagram.com/buena_spizza?igsh=aDJ0MXJhajZlb3A4"
+target="_blank">
+📸 Seguir no Instagram
+</a>
+</footer>
+
+<script>
+
+let carrinho = [];
+
+function adicionar(nome, preco){
+    carrinho.push({nome, preco});
+    atualizar();
+}
+
+function remover(i){
+    carrinho.splice(i,1);
+    atualizar();
+}
+
+function atualizar(){
+    let lista = document.getElementById("listaCarrinho");
+    let total = 0;
+    let html = "";
+
+    carrinho.forEach((item,i)=>{
+        total += item.preco;
+
+        html += `
+        <li>
+        ${item.nome} - R$ ${item.preco.toFixed(2)}
+        <button onclick="remover(${i})">X</button>
+        </li>`;
+    });
+
+    lista.innerHTML = html;
+    document.getElementById("total").innerHTML = "Total: R$ " + total.toFixed(2);
+}
+
+function enviarWhatsApp(){
+
+    if(carrinho.length === 0){
+        alert("Adicione itens ao carrinho!");
+        return;
+    }
+
+    let nome = document.getElementById("nome").value;
+    let endereco = document.getElementById("endereco").value;
+    let pagamento = document.getElementById("pagamento").value;
+    let obs = document.getElementById("obs").value;
+
+    if(!nome || !endereco){
+        alert("Preencha nome e endereço!");
+        return;
+    }
+
+    let total = 0;
+    let msg = "🍕 PEDIDO BUENAS PIZZA\n\n";
+
+    msg += `Nome: ${nome}\nEndereço: ${endereco}\nPagamento: ${pagamento}\n\n`;
+
+    carrinho.forEach(i=>{
+        total += i.preco;
+        msg += `• ${i.nome} - R$ ${i.preco.toFixed(2)}\n`;
+    });
+
+    msg += `\nObservações: ${obs}`;
+    msg += `\n\nTotal: R$ ${total.toFixed(2)}`;
+
+    window.open(
+        "https://wa.me/5562992681602?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
+<!--
+=================================
+MRP esteve por aqui 🍕
+Buenas Pizza
+=================================
+-->
